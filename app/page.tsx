@@ -101,7 +101,6 @@ export default function Page() {
       <header className="hero">
         <div className="hero-stage">
           <h1><span className="sr">{person.name}</span></h1>
-          <p className="name name-back" aria-hidden="true">{letters(first, 0)}</p>
           {reels.slice(0, 4).map((r, i) => (
             <div className={`card card-${i + 1}`} key={r.title} style={vars({ "--i": i })}>
               <div><Image src={r.image} alt="" fill sizes="220px" quality={88} loading="eager" /><b>{r.label}</b></div>
@@ -111,7 +110,7 @@ export default function Page() {
             <Image src="/images/khushboo-sticker.webp" alt="Khushboo Kandpal smiling, in glasses, a beige sweater and jeans" width={878} height={1453} sizes="(max-width: 760px) 80vw, 560px" quality={88} preload />
             <span className="note" aria-hidden="true">{copy.heroNote}</span>
           </div>
-          <p className="name name-front" aria-hidden="true">{letters(last, 5)}</p>
+          <p className="name" aria-hidden="true"><span>{letters(first, 0)}</span><span>{letters(last, 5)}</span></p>
         </div>
         <div className="hero-foot wrap">
           <p className="hero-role">{person.role} in {person.city}</p>
