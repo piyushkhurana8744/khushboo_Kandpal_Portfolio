@@ -2,11 +2,16 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import Expertise from "@/components/Expertise";
 import Motion from "@/components/Motion";
+import Pager from "@/components/Pager";
 import ReelPhone from "@/components/ReelPhone";
-import { about, calendar, campaigns, copy, education, insights, jobs, person, reasons, reelNotes, reelStats, reels, skills, strategy, type Campaign, type Cover, type List, type Stat } from "@/data/portfolio";
+import Shot from "@/components/Shot";
+import Story from "@/components/Story";
+import { ratio } from "@/data/image-sizes";
+import { about, calendar, campaigns, copy, education, insights, jobs, person, reasons, reelNotes, reelStats, reels, skills, strategy, type Campaign, type Cover, type Job, type List, type Stat } from "@/data/portfolio";
 
 const out = { target: "_blank", rel: "noreferrer" } as const;
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
+const shape = (src: string) => vars({ "--ar": ratio(src) });
 const figure = (label: string) => [...insights.rows, ...insights.notes].find((r) => r.label.startsWith(label))?.value ?? "";
 
 function Heading({ children, id }: { children: string; id?: string }) {
@@ -44,7 +49,7 @@ function Post({ c, brand }: { c: Cover; brand: string }) {
   const body = (
     <>
       <span className="post-top"><i aria-hidden="true">{brand[0]}</i>{brand}</span>
-      <span className="post-img"><Image src={c.image} alt={c.alt} fill sizes="(max-width: 760px) 62vw, 270px" quality={88} /></span>
+      <span className="post-img" style={shape(c.image)}><Image src={c.image} alt={c.alt} fill sizes="(max-width: 760px) 74vw, 270px" quality={88} /></span>
       <span className="post-icons" aria-hidden="true">
         <svg viewBox="0 0 24 24" className="heart"><path d="M12 20.5 4 12.7A5 5 0 0 1 11 5.6l1 1 1-1a5 5 0 0 1 7 7.1z" /></svg>
         <svg viewBox="0 0 24 24"><path d="M20 20l-1.200-4A8.500 8.500 0 1 0 16 19z" /></svg>
@@ -57,17 +62,28 @@ function Post({ c, brand }: { c: Cover; brand: string }) {
   return <li>{c.href ? <a className="post" href={c.href} {...out}>{body}</a> : <div className="post">{body}</div>}</li>;
 }
 
+function JobMore({ j }: { j: Job }) {
+  return (
+    <div className="wrap job-more">
+      {j.stats && <Stats items={j.stats} />}
+      {j.points.length > 0 && <ul className="points">{j.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+      {j.steps && <ol className="steps" aria-label="How I work each month" data-in="steps">{j.steps.map((s) => <li key={s.name}><strong>{s.name}</strong>{s.text}</li>)}</ol>}
+      {j.lists && <Lists lists={[...j.lists, ...(j.facts ?? []).map((f) => ({ title: f.label, items: f.value.split(/, (?!Uttar)| and /) }))]} />}
+    </div>
+  );
+}
+
 function CampaignArt({ c }: { c: Campaign }) {
   if (c.gallery) {
     return (
       <ul className={c.looks ? "looks" : c.galleryWide ? "collage is-wide" : "collage"} data-in="collage">
-        {c.gallery.map((g) => <li key={g.image}><Image src={g.image} alt={g.alt} fill sizes="260px" quality={88} /></li>)}
+        {c.gallery.map((g) => <li key={g.image} style={shape(g.image)}><Image src={g.image} alt={g.alt} fill sizes="(max-width: 760px) 62vw, 260px" quality={88} /></li>)}
       </ul>
     );
   }
   return (
     <div className="phone is-tilted">
-      <div className="phone-screen">{c.image && <Image src={c.image} alt={c.alt ?? ""} fill sizes="300px" quality={88} />}</div>
+      <div className="phone-screen">{c.image && <Shot src={c.image} alt={c.alt ?? ""} sizes="(max-width: 760px) 96vw, 300px" />}</div>
     </div>
   );
 }
@@ -77,7 +93,7 @@ export default function Page() {
   const words = about.lead.split(" ");
   const [first, last] = person.name.split(" ");
   const covers = jobs.flatMap((j) => j.covers ?? []);
-  const rows = [covers.slice(0, 6), covers.slice(6)].map((row, i) => [...row, ...reels.slice(i * 3, i * 3 + 3)]);
+  const rows = [covers.slice(0, 6), covers.slice(6)].map((row, i) => [...row, ...reels.slice(i * 3, i * 3 + 3), ...(i ? covers.slice(0, 5) : covers.slice(6, 10))]); // repeats a few so both rows fill wide screens
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Person", name: person.name, jobTitle: person.role,
     email: `mailto:${person.email}`, sameAs: [person.linkedin, person.instagram],
@@ -102,12 +118,12 @@ export default function Page() {
         <div className="hero-stage">
           <h1><span className="sr">{person.name}</span></h1>
           {reels.slice(0, 4).map((r, i) => (
-            <div className={`card card-${i + 1}`} key={r.title} style={vars({ "--i": i })}>
+            <div className={`card card-${i + 1}`} key={r.title} style={vars({ "--i": i, "--ar": ratio(r.image) })}>
               <div><Image src={r.image} alt="" fill sizes="220px" quality={88} loading="eager" /><b>{r.label}</b></div>
             </div>
           ))}
           <div className="hero-photo">
-            <Image src="/images/khushboo-sticker.webp" alt="Khushboo Kandpal smiling, in glasses, a beige sweater and jeans" width={878} height={1453} sizes="(max-width: 760px) 80vw, 560px" quality={88} preload />
+            <Image src="/images/khushboo-sticker.webp" alt="Khushboo Kandpal smiling, in glasses, a beige sweater and jeans" width={878} height={1453} sizes="(max-width: 760px) 90vw, 560px" quality={88} preload />
             <span className="note" aria-hidden="true">{copy.heroNote}</span>
           </div>
           <p className="name" aria-hidden="true"><span>{letters(first, 0)}</span><span>{letters(last, 5)}</span></p>
@@ -125,7 +141,7 @@ export default function Page() {
       <main id="main">
         <div className="reel-wall" aria-hidden="true">
           {rows.map((row, i) => (
-            <div className="reel-row" key={i}>{row.map((c) => <span key={c.image}><Image src={c.image} alt="" fill sizes="240px" /></span>)}</div>
+            <div className="reel-row" key={i}>{row.map((c) => <span key={c.image} style={shape(c.image)}><Image src={c.image} alt="" fill sizes="240px" /></span>)}</div>
           ))}
           <span className="note">{copy.wallNote}</span>
         </div>
@@ -191,7 +207,7 @@ export default function Page() {
         <section id="experience" className="jobs">
           <div className="wrap"><Heading>{copy.jobsTitle}</Heading></div>
           {jobs.map((j) => (
-            <article key={j.company} className="job">
+            <article key={j.company} className={j.covers ? "job has-story" : "job"}>
               <div className="wrap job-grid">
                 <div>
                   <h3>{j.company}</h3>
@@ -201,12 +217,13 @@ export default function Page() {
                 <p className="job-intro">{j.intro}</p>
               </div>
               {j.covers && <ul className="posts" style={vars({ "--n": j.covers.length })} data-in="posts" tabIndex={0} aria-label={`Posts for ${j.company}`}>{j.covers.map((c) => <Post key={c.title} c={c} brand={j.company.split(" (")[0]} />)}</ul>}
-              <div className="wrap job-more">
-                {j.stats && <Stats items={j.stats} />}
-                {j.points.length > 0 && <ul className="points">{j.points.map((p) => <li key={p}>{p}</li>)}</ul>}
-                {j.steps && <ol className="steps" aria-label="How I work each month" data-in="steps">{j.steps.map((s) => <li key={s.name}><strong>{s.name}</strong>{s.text}</li>)}</ol>}
-                {j.lists && <Lists lists={[...j.lists, ...(j.facts ?? []).map((f) => ({ title: f.label, items: f.value.split(/, (?!Uttar)| and /) }))]} />}
-              </div>
+              <JobMore j={j} />
+              {j.covers && (
+                <div className="job-phone">
+                  <Story job={j} />
+                  <details><summary>{copy.storyMore}</summary><JobMore j={j} /></details>
+                </div>
+              )}
             </article>
           ))}
         </section>
@@ -220,7 +237,7 @@ export default function Page() {
                   <h3>{c.name}</h3>
                   <p className="case-what">{c.what}</p>
                   <p className="case-fig"><b data-count>{c.figure}</b> {c.figureLabel}</p>
-                  <div className="case-cols">
+                  <div className="case-cols case-brief">
                     <div><h4>The goal</h4><p>{c.goal}</p></div>
                     <div><h4>What I did</h4><p>{c.did}</p></div>
                   </div>
@@ -230,6 +247,10 @@ export default function Page() {
                 <details>
                   <summary>Full case study</summary>
                   <div className="case-more">
+                    <div className="case-cols case-brief-small">
+                      <div><h4>The goal</h4><p>{c.goal}</p></div>
+                      <div><h4>What I did</h4><p>{c.did}</p></div>
+                    </div>
                     {c.stats && <Stats items={c.stats} />}
                     <div className="case-cols">
                       {c.challenge && <div><h4>The challenge</h4><p>{c.challenge}</p></div>}
@@ -260,6 +281,7 @@ export default function Page() {
               </Tile>
               <Tile className="s-rhy" title={strategy.rhythm.title}><Stats items={strategy.rhythm.items} /></Tile>
             </div>
+            <Pager count={5} />
 
             <div className="head week-head"><Heading>{copy.calendarTitle}</Heading><p>{copy.calendarLede}</p></div>
             <ol className="week" data-in="week">
@@ -273,6 +295,7 @@ export default function Page() {
                 </li>
               ))}
             </ol>
+            <Pager count={calendar.days.length} />
             <div className="month"><h3>{calendar.monthTitle}</h3><Stats items={calendar.month} /></div>
           </div>
         </section>
@@ -281,6 +304,7 @@ export default function Page() {
           <div className="wrap">
             <Heading>{copy.whyTitle}</Heading>
             <ul className="board" data-in="board">{reasons.map((r) => <li key={r.name}><h3>{r.name}</h3><p>{r.text}</p></li>)}</ul>
+            <Pager count={reasons.length} />
           </div>
         </section>
 

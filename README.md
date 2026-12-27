@@ -34,7 +34,7 @@ If you add your own domain, set `NEXT_PUBLIC_SITE_URL` to it in Vercel (for exam
 | --- | --- |
 | Text, numbers, links | `data/portfolio.ts` |
 | Reel links on the covers | `href` next to each cover in `data/portfolio.ts` |
-| Photos | `public/images` (keep the same file name) |
+| Photos | `public/images` (keep the same file name, and update its size in `data/image-sizes.ts` so it is never cropped) |
 | Résumé | `public/Khushboo-Kandpal-Resume.pdf` (keep the same file name) |
 | Colours | the top of `app/globals.css` |
 

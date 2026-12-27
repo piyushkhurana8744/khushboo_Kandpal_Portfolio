@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import Shot from "@/components/Shot";
 import { copy, person, reels } from "@/data/portfolio";
 
 const last = reels.length - 1;
@@ -82,7 +83,7 @@ export default function ReelPhone() {
             <div className="phone-track" data-track="up">
               {reels.map((r, i) => (
                 <div className="phone-reel" key={r.title} aria-hidden={i !== active}>
-                  <Image src={r.image} alt={r.alt} fill sizes="340px" quality={88} loading="eager" fetchPriority="low" />
+                  <Shot src={r.image} alt={r.alt} sizes="340px" loading="eager" fetchPriority="low" />
                   <p><b>{person.instagramHandle}</b>{r.title}</p>
                 </div>
               ))}

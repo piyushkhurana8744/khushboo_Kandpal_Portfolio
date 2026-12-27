@@ -34,6 +34,12 @@ export const copy = {
   interactionsChart: "Who liked, shared, saved and commented",
   hoursChart: "When my followers are online: mostly 12 to 9 PM, with a peak at 6 PM",
   jobsTitle: "Where I’ve worked",
+  previous: "Previous",
+  next: "Next",
+  storyWatch: "Watch the reel",
+  storyPause: "Pause",
+  storyPlay: "Play",
+  storyMore: "Everything I did here",
   campaignsTitle: "Campaigns and client work",
   expertiseTitle: "Where creativity meets strategy",
   strategyTitle: "How I plan a page",
@@ -115,7 +121,7 @@ export const insights = {
 };
 
 export type Cover = { title: string; views?: string; image: string; alt: string; href?: string };
-export type Job = { role: string; company: string; dates: string; intro: string; points: string[]; covers?: Cover[]; steps?: { name: string; text: string }[]; facts?: Stat[]; stats?: Stat[]; lists?: List[] };
+export type Job = { role: string; company: string; dates: string; intro: string; points: string[]; covers?: Cover[]; /** The cover files are too small to fill a phone screen. */ smallPhotos?: boolean; steps?: { name: string; text: string }[]; facts?: Stat[]; stats?: Stat[]; lists?: List[] };
 
 const ig = (id: string) => `https://www.instagram.com/reel/${id}/`;
 
@@ -188,6 +194,7 @@ export const jobs: Job[] = [
       { title: "What the content was for", items: ["Brand awareness", "Admissions and new batches", "Audience engagement", "Trust through real student experiences", "Interactive formats"] },
       { title: "What it did for the institute", items: ["Showed its learning environment and culture", "Improved visibility among prospective students", "Supported admission campaigns with promotional videos", "Built a more relatable brand online"] },
     ],
+    smallPhotos: true,
     covers: [
       { title: "Teachers' Day", views: "31.3K", image: "/images/didm-teachers-day.jpg", alt: "Collage of teachers and students acting out a scene", href: ig("DOLptyrEerK") },
       { title: "Student engagement", views: "13.9K", image: "/images/didm-student-engagement.jpg", alt: "A team member peeking around an office door", href: ig("DOdpBXxEVTe") },
