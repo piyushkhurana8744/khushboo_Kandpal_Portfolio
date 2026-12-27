@@ -206,7 +206,7 @@ a.post .post-title { text-decoration: underline; text-underline-offset: 4px; tex
 .case-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px 32px; line-height: 1.5; }
 .case .actions { margin-top: 22px; }
 .case .btn { background: var(--fg); border-color: var(--fg); color: var(--bg); }
-.case-art { display: grid; place-items: center; }
+.case-art { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-width: 0; }
 .phone.is-tilted { width: min(270px, 100%); rotate: 5deg; transition: rotate .5s var(--pop); }
 .case:hover .phone.is-tilted { rotate: -2deg; }
 .collage { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; width: min(100%, 460px); }
@@ -216,6 +216,16 @@ a.post .post-title { text-decoration: underline; text-underline-offset: 4px; tex
 .collage img { object-fit: cover; }
 .collage.is-wide { width: 100%; }
 .collage.is-wide li { grid-column: span 3; aspect-ratio: 16 / 10; }
+.case.has-looks { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.looks { display: flex; justify-content: center; width: 100%; padding-block: 26px 34px; }
+.looks li { --r: 0deg; --y: 0px; position: relative; flex: 0 1 215px; min-width: 0; margin-inline: -9px; aspect-ratio: 3 / 5; border: 5px solid #fff; border-radius: 20px; overflow: hidden; background: #fff; rotate: var(--r); translate: 0 var(--y); transition: rotate .4s var(--pop), translate .4s var(--pop); }
+.looks li:nth-child(1) { --r: -8deg; --y: 26px; }
+.looks li:nth-child(2) { --r: -4deg; --y: 6px; }
+.looks li:nth-child(3) { z-index: 1; }
+.looks li:nth-child(4) { --r: 4deg; --y: 6px; }
+.looks li:nth-child(5) { --r: 8deg; --y: 26px; }
+.looks li:hover { rotate: 0deg; translate: 0 -12px; z-index: 2; }
+.looks img { object-fit: cover; border-radius: 14px; }
 .case details { grid-column: 1 / -1; border-top: 2px solid color-mix(in srgb, var(--fg) 30%, transparent); padding-top: 14px; }
 .case summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 .case summary::-webkit-details-marker { display: none; }
@@ -335,7 +345,7 @@ a.post .post-title { text-decoration: underline; text-underline-offset: 4px; tex
   .card-3, .card-4 { display: none; }
   .hero-foot { grid-template-columns: minmax(0, 1fr); }
   .hero-foot .actions, .hero-line { grid-row: auto; grid-column: 1; }
-  .about, .job-grid, .know, .contact-grid, .case { grid-template-columns: minmax(0, 1fr); }
+  .about, .job-grid, .know, .contact-grid, .case, .case.has-looks { grid-template-columns: minmax(0, 1fr); }
   .about-photo { height: 470px; }
   .about-photo img { width: 250px; }
   .swipe-stage { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; text-align: center; gap: 16px; padding-top: 62px; }
@@ -358,6 +368,10 @@ a.post .post-title { text-decoration: underline; text-underline-offset: 4px; tex
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps li { padding: 16px; }
   .case { border-radius: 30px; min-height: 0; }
+  .looks { justify-content: flex-start; justify-self: stretch; width: auto; margin-inline: -22px; padding: 18px 22px 24px; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .looks li { flex: none; width: 52vw; margin: 0; --y: 0px !important; scroll-snap-align: center; }
+  .looks li:nth-child(odd) { --r: -2deg; }
+  .looks li:nth-child(even) { --r: 2deg; }
   .phone.is-tilted { width: 210px; border-radius: 36px; }
   .phone.is-tilted .phone-screen { border-radius: 27px; }
   .fold { flex-direction: column; height: auto; }
@@ -416,6 +430,9 @@ a.post .post-title { text-decoration: underline; text-underline-offset: 4px; tex
   .steps li { transition: transform .6s var(--pop), opacity .4s; }
   [data-motion] .steps:not(.in) li { transform: translateY(40px); opacity: 0; }
   .collage li { transition: transform .7s var(--pop), opacity .4s; }
+  .looks li { transition: rotate .4s var(--pop), translate .4s var(--pop), transform .7s var(--pop), opacity .4s; }
+  [data-motion] .looks:not(.in) li { transform: translateY(120px) scale(.7); opacity: 0; }
+  .looks.in > li:hover { transition-delay: 0s; }
   [data-motion] .collage:not(.in) li { transform: scale(.4) rotate(24deg); opacity: 0; }
   .funnel li { transition: transform .7s var(--out) calc(.2s + var(--i) * 110ms), opacity .3s calc(.2s + var(--i) * 110ms); }
   [data-motion] .funnel:not(.in) li { transform: translateY(-60px); opacity: 0; }

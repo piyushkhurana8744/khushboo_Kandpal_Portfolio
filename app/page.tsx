@@ -60,7 +60,7 @@ function Post({ c, brand }: { c: Cover; brand: string }) {
 function CampaignArt({ c }: { c: Campaign }) {
   if (c.gallery) {
     return (
-      <ul className={c.galleryWide ? "collage is-wide" : "collage"} data-in="collage">
+      <ul className={c.looks ? "looks" : c.galleryWide ? "collage is-wide" : "collage"} data-in="collage">
         {c.gallery.map((g) => <li key={g.image}><Image src={g.image} alt={g.alt} fill sizes="260px" quality={88} /></li>)}
       </ul>
     );
@@ -215,7 +215,7 @@ export default function Page() {
           <div className="wrap"><Heading>{copy.campaignsTitle}</Heading></div>
           <div className="stack">
             {campaigns.map((c, i) => (
-              <article key={c.name} className="case" style={vars({ "--i": i })}>
+              <article key={c.name} className={c.looks ? "case has-looks" : "case"} style={vars({ "--i": i })}>
                 <div className="case-text">
                   <h3>{c.name}</h3>
                   <p className="case-what">{c.what}</p>

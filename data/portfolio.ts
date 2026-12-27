@@ -206,9 +206,27 @@ export const jobs: Job[] = [
   },
 ];
 
-export type Campaign = { name: string; what: string; figure: string; figureLabel: string; image?: string; alt?: string; wide?: boolean; goal: string; did: string; extra?: string; extraLabel?: string; links?: { label: string; href: string }[]; challenge?: string; stats?: Stat[]; lists?: List[]; gallery?: { image: string; alt: string }[]; galleryWide?: boolean };
+export type Campaign = { name: string; what: string; figure: string; figureLabel: string; image?: string; alt?: string; wide?: boolean; goal: string; did: string; extra?: string; extraLabel?: string; links?: { label: string; href: string }[]; challenge?: string; stats?: Stat[]; lists?: List[]; gallery?: { image: string; alt: string }[]; galleryWide?: boolean; looks?: boolean };
 
 export const campaigns: Campaign[] = [
+  {
+    name: "Libas", what: "Diwali collection reel, paid collaboration", figure: "18.3K", figureLabel: "views",
+    looks: true,
+    gallery: [
+      { image: "/images/libas-orange.jpg", alt: "Rust orange embroidered kurta set with a matching dupatta" },
+      { image: "/images/libas-lilac.jpg", alt: "Lilac festive set with an embellished top and gold border" },
+      { image: "/images/work-libas.jpg", alt: "Khushboo picking up a purple Libas shopping bag at the store counter" },
+      { image: "/images/libas-olive.jpg", alt: "Olive green printed lehenga with a matching dupatta" },
+      { image: "/images/libas-yellow.jpg", alt: "Yellow kurta set with floral trousers and a gold-edged dupatta" },
+    ],
+    goal: "Tell shoppers that the Diwali collection had reached Libas stores, with outfits for every budget.",
+    did: "I featured in an Instagram reel shot at a Libas store. The caption covers the range, the offers and which stores have them, and sends people to the link in bio.",
+    lists: [
+      { title: "What the reel promoted", items: ["Kurta sets", "Sarees", "Diwali outfits from Rs. 499", "Up to 40% off"] },
+      { title: "Stores with the Rs. 499 offer", items: ["Lajpat Nagar", "Krishna Nagar", "North India Mall, Ghaziabad"] },
+      { title: "States with Libas stores", items: ["Delhi", "Gujarat", "Haryana", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Punjab", "Rajasthan", "Tamil Nadu", "Telangana", "Uttar Pradesh", "Uttarakhand"] },
+    ],
+  },
   {
     name: "Hair Cafe Salon", what: "Instagram content for a local salon", figure: "735,320", figureLabel: "views on one reel",
     goal: "The salon had good services but no steady social media presence. It needed local people to notice it and book.",
