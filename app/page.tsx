@@ -1,7 +1,9 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import Crowd from "@/components/Crowd";
 import Expertise from "@/components/Expertise";
 import Motion from "@/components/Motion";
+import Nav from "@/components/Nav";
 import Pager from "@/components/Pager";
 import ReelPhone from "@/components/ReelPhone";
 import Shot from "@/components/Shot";
@@ -62,13 +64,19 @@ function Post({ c, brand }: { c: Cover; brand: string }) {
   return <li>{c.href ? <a className="post" href={c.href} {...out}>{body}</a> : <div className="post">{body}</div>}</li>;
 }
 
-function JobMore({ j }: { j: Job }) {
+/** Results and process stay in view; the detail folds away on wide screens. */
+function JobMore({ j, flat }: { j: Job; flat?: boolean }) {
+  const detail = (
+    <>
+      {j.points.length > 0 && <ul className="points">{j.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+      {j.lists && <Lists lists={[...j.lists, ...(j.facts ?? []).map((f) => ({ title: f.label, items: f.value.split(/, (?!Uttar)| and /) }))]} />}
+    </>
+  );
   return (
     <div className="wrap job-more">
       {j.stats && <Stats items={j.stats} />}
-      {j.points.length > 0 && <ul className="points">{j.points.map((p) => <li key={p}>{p}</li>)}</ul>}
       {j.steps && <ol className="steps" aria-label="How I work each month" data-in="steps">{j.steps.map((s) => <li key={s.name}><strong>{s.name}</strong>{s.text}</li>)}</ol>}
-      {j.lists && <Lists lists={[...j.lists, ...(j.facts ?? []).map((f) => ({ title: f.label, items: f.value.split(/, (?!Uttar)| and /) }))]} />}
+      {flat ? detail : (j.points.length > 0 || j.lists) && <details className="job-fold"><summary>{copy.storyMore}</summary><div>{detail}</div></details>}
     </div>
   );
 }
@@ -105,14 +113,7 @@ export default function Page() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Motion />
-      <nav className="nav" aria-label="Main">
-        <a className="nav-wide" href="#about">About</a>
-        <a href="#reels">Reels</a>
-        <a href="#experience">Work</a>
-        <a href="#campaigns">Clients</a>
-        <a href="#strategy">Strategy</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <Nav />
 
       <header className="hero">
         <div className="hero-stage">
@@ -216,12 +217,26 @@ export default function Page() {
                 </div>
                 <p className="job-intro">{j.intro}</p>
               </div>
+              {j.spotlight && (
+                <div className="spot" data-in="crowd">
+                  <div className="wrap spot-grid">
+                    <h4>{j.spotlight.title}</h4>
+                    <p className="spot-text">{j.spotlight.text}</p>
+                    <p className="spot-big"><b data-count>{j.spotlight.stats[0].value}</b>{j.spotlight.stats[0].label}</p>
+                    <div className="spot-side">
+                      <Crowd />
+                      <p><b data-count>{j.spotlight.stats[1].value}</b>{j.spotlight.stats[1].label}</p>
+                    </div>
+                    <Tags items={j.spotlight.how} />
+                  </div>
+                </div>
+              )}
               {j.covers && <ul className="posts" style={vars({ "--n": j.covers.length })} data-in="posts" tabIndex={0} aria-label={`Posts for ${j.company}`}>{j.covers.map((c) => <Post key={c.title} c={c} brand={j.company.split(" (")[0]} />)}</ul>}
               <JobMore j={j} />
               {j.covers && (
                 <div className="job-phone">
                   <Story job={j} />
-                  <details><summary>{copy.storyMore}</summary><JobMore j={j} /></details>
+                  <details><summary>{copy.storyMore}</summary><JobMore j={j} flat /></details>
                 </div>
               )}
             </article>
@@ -311,7 +326,7 @@ export default function Page() {
         <section className="wrap know">
           <div>
             <Heading>{copy.skillsTitle}</Heading>
-            <Lists lists={skills.map((s) => ({ title: s.name, items: s.items.split(", ") }))} />
+            <dl className="index">{skills.map((s) => <div key={s.name}><dt>{s.name}</dt><dd>{s.items.split(", ").map((i) => <span key={i}>{i}</span>)}</dd></div>)}</dl>
           </div>
           <div className="edu">
             <Heading>{copy.educationTitle}</Heading>

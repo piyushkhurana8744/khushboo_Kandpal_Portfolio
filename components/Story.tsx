@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import Crowd from "@/components/Crowd";
 import Shot from "@/components/Shot";
 import { ratio } from "@/data/image-sizes";
 import { copy, type Job } from "@/data/portfolio";
@@ -38,6 +39,7 @@ export default function Story({ job }: { job: Job }) {
   };
 
   const covers = job.covers ?? [];
+  const firstCover = job.spotlight ? 2 : 1;
   const [full, short] = job.company.match(/^(.*) \((.*)\)$/)?.slice(1) ?? ["", job.company];
   // Only load pictures near the current page, and only once the story has been reached.
   const loading = (page: number) => (seen && Math.abs(page - active) < 3 ? "eager" : "lazy");
@@ -57,11 +59,21 @@ export default function Story({ job }: { job: Job }) {
         </>
       ),
     },
+    ...(job.spotlight ? [{
+      key: "spotlight", className: "story-spot", body: (
+        <>
+          <h4>{job.spotlight.title}</h4>
+          <dl>{job.spotlight.stats.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+          <Crowd />
+          <p>{job.spotlight.text}</p>
+        </>
+      ),
+    }] : []),
     ...covers.map((c, i) => ({
       key: c.image, className: job.smallPhotos ? "story-framed" : "story-photo", body: (
         <>
-          {!job.smallPhotos && <div className="story-back"><Image src={c.image} alt="" fill sizes="32px" loading={loading(i + 1)} /></div>}
-          <div className="story-pic"><div style={shape(c.image)}><Image src={c.image} alt={c.alt} fill sizes={job.smallPhotos ? "76vw" : "92vw"} quality={88} loading={loading(i + 1)} /></div></div>
+          {!job.smallPhotos && <div className="story-back"><Image src={c.image} alt="" fill sizes="32px" loading={loading(i + firstCover)} /></div>}
+          <div className="story-pic"><div style={shape(c.image)}><Image src={c.image} alt={c.alt} fill sizes={job.smallPhotos ? "76vw" : "92vw"} quality={88} loading={loading(i + firstCover)} /></div></div>
           <div className="story-text">
             {c.views && <p className="story-views"><b>{c.views}</b> views</p>}
             <p className={c.views ? "story-title" : "story-title is-big"}>{c.title}</p>

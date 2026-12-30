@@ -121,7 +121,7 @@ export const insights = {
 };
 
 export type Cover = { title: string; views?: string; image: string; alt: string; href?: string };
-export type Job = { role: string; company: string; dates: string; intro: string; points: string[]; covers?: Cover[]; /** The cover files are too small to fill a phone screen. */ smallPhotos?: boolean; steps?: { name: string; text: string }[]; facts?: Stat[]; stats?: Stat[]; lists?: List[] };
+export type Job = { role: string; company: string; dates: string; intro: string; points: string[]; covers?: Cover[]; /** The cover files are too small to fill a phone screen. */ smallPhotos?: boolean; /** A headline result shown in its own panel. The first stat is the biggest. */ spotlight?: { title: string; text: string; stats: Stat[]; how: string[] }; steps?: { name: string; text: string }[]; facts?: Stat[]; stats?: Stat[]; lists?: List[] };
 
 const ig = (id: string) => `https://www.instagram.com/reel/${id}/`;
 
@@ -131,6 +131,15 @@ export const jobs: Job[] = [
     company: "Suroskie Beauty",
     dates: "December 2025 to now",
     intro: "I run Instagram and Facebook for this beauty and skincare brand, and I'm often in front of the camera too. I've featured in 15+ of its reels, which have crossed 2.5M views together.",
+    spotlight: {
+      title: "Influencer marketing",
+      text: "I run the brand's influencer campaigns, from finding the right creators to the final reel. They have also brought in revenue for the brand.",
+      stats: [
+        { value: "500M+", label: "views from influencer campaigns" },
+        { value: "100+", label: "creators locked in" },
+      ],
+      how: ["Shortlist by niche and engagement", "Lock and onboard", "Script and brief", "Run the shoot", "Reuse UGC in posts and ads"],
+    },
     points: [
       "Plan the monthly calendar: reels, carousels, Stories, launches, festive and sale campaigns.",
       "Run Meta Ads: set up audiences, pick creatives and copy, then pause or scale based on results.",
@@ -147,7 +156,7 @@ export const jobs: Job[] = [
       { label: "Tools", value: "Canva, Meta Ads Manager, Meta Business Suite" },
     ],
     stats: [
-      { value: "2.5M+", label: "total reel views" },
+      { value: "2.5M+", label: "views on reels I feature in" },
       { value: "494K", label: "views on the top reel" },
       { value: "160K+", label: "average views per reel" },
       { value: "15+", label: "reels featured in" },
